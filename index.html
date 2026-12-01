@@ -69,7 +69,7 @@ h2{font-size:20px;margin:32px 0 4px}
 .cnt{display:none}
 .sb{border-top:1px solid var(--line);padding:22px 0 12px}
 .sb.g{border-top:0;padding-top:0}
-.sqi{width:52px;height:52px;border-radius:0}
+.sqi{width:52px;height:52px;border-radius:10px;border:1px solid rgba(255,255,255,.35)}
 .sh{gap:16px;padding:0}
 .sh b{font-size:17px}
 .bl{list-style:disc;margin:16px 0 4px;padding:0 0 0 40px}
@@ -81,6 +81,9 @@ h2{font-size:20px;margin:32px 0 4px}
 .from{color:inherit;font-weight:400}
 .chg b{font-weight:700}
 @media (max-width:600px){.hcard{padding:18px 16px 8px}.bl{padding-left:24px}}
+.gcard{margin:4px 0 20px}
+.gcard h3{font-size:17px;margin:20px 0 6px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.gcard .bl{margin-top:6px}
 </style>
 </head>
 <body>
@@ -91,7 +94,7 @@ h2{font-size:20px;margin:32px 0 4px}
 </div></header>
 <div class="bar"><div class="wrap" role="group" aria-label="絞り込み" id="bar"></div></div>
 <main><div class="wrap" id="list"></div>
-<p class="note">※ バフ／ナーフ／調整の分類はこちらで判断したものです。「調整」は強弱を一概に言えない変更や、環境全体に関わる変更です。スキル名は原文の英語表記のままです。（v7 LoL風・青）</p>
+<p class="note">※ バフ／ナーフ／調整の分類はこちらで判断したものです。「調整」は強弱を一概に言えない変更や、環境全体に関わる変更です。スキル名は原文の英語表記のままです。（v10）</p>
 </main>
 
 <script>
@@ -147,7 +150,7 @@ if(C.G!==lastG){if(lastG)out+='</div>';out+='<div class="sec"><h2>'+C.G+'</h2>';
 C.rows.forEach(function(r){c[r.k]++});
 var badge='<div class="ico" style="background:hsl('+hue(h)+',45%,40%)">'+h.charAt(0)+'</div>';
 var icon=C.ic&&!isH?'<div class="ico em">'+C.ic+'</div>':(isH&&C.sub?imgHtml('icons/hero/'+fn(C.sub)+'.png',badge,'ico img'):badge);
-out+='<section class="hcard"><div class="hh">'+icon+'<div><b>'+h+'</b>'+(C.sub?'<small>'+C.sub+'</small>':'')+'</div><div class="cnt">'+(c.b?'<span class="tag b">▲'+c.b+'</span>':'')+(c.n?'<span class="tag n">▼'+c.n+'</span>':'')+(c.c?'<span class="tag c">◆'+c.c+'</span>':'')+'</div></div>';
+out+=(isH?('<section class="hcard"><div class="hh">'+icon+'<div><b>'+h+'</b>'+(C.sub?'<small>'+C.sub+'</small>':'')+'</div><div class="cnt">'+(c.b?'<span class="tag b">▲'+c.b+'</span>':'')+(c.n?'<span class="tag n">▼'+c.n+'</span>':'')+(c.c?'<span class="tag c">◆'+c.c+'</span>':'')+'</div></div>'):('<section class="gcard"><h3>'+h+'</h3>'));
 var sk={},so=[];C.rows.forEach(function(r){var q=r.s||"";if(!sk[q]){sk[q]=[];so.push(q)}sk[q].push(r)});
 so.forEach(function(q){var num=SN[h+"/"+q];
 out+='<div class="sb'+(q?'':' g')+'">';
@@ -162,7 +165,7 @@ var bar=document.getElementById("bar");
 [["all","すべて"],["b","▲ バフ"],["n","▼ ナーフ"],["c","◆ 調整"]].forEach(function(f){var x=document.createElement("button");x.textContent=f[1];x.setAttribute("aria-pressed",f[0]==="all");
 x.onclick=function(){[].forEach.call(bar.children,function(y){y.setAttribute("aria-pressed","false")});x.setAttribute("aria-pressed","true");
 [].forEach.call(document.querySelectorAll(".r"),function(r){r.hidden=f[0]!=="all"&&r.dataset.k!==f[0]});
-["sb","hcard","sec"].forEach(function(cl){[].forEach.call(document.querySelectorAll("."+cl),function(s){s.hidden=!s.querySelector(".r:not([hidden])")})})};bar.appendChild(x)});
+["sb","hcard","gcard","sec"].forEach(function(cl){[].forEach.call(document.querySelectorAll("."+cl),function(s){s.hidden=!s.querySelector(".r:not([hidden])")})})};bar.appendChild(x)});
 </script>
 </body>
 </html>
