@@ -4,104 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>パッチノート 変更点まとめ</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700&display=swap">
 <style>
-:root{--bg:#1b4487;--card:transparent;--ink:#eaeef5;--mute:#b6c6e3;--line:#4d74b8;--up:#62e2a8;--upbg:rgba(98,226,168,.16);--down:#ff8f86;--downbg:rgba(255,143,134,.16);--chg:#ffd57d;--chgbg:rgba(255,213,125,.16);--hero:#133170;color-scheme:dark;
+:root{--bg:#1b4487;--ink:#f2f6fc;--mute:#b6c6e3;--line:#3e65aa;--up:#62e2a8;--down:#ff8f86;--chg:#ffd57d;--hero:#133170;color-scheme:dark;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;line-height:1.6;font-size:15px}
-.hero{background:var(--hero);color:#fff;padding:36px 20px 28px}
 .wrap{max-width:860px;margin:0 auto}
+.hero{background:var(--hero);padding:36px 20px 28px}
 .hero h1{margin:0 0 6px;font-size:clamp(24px,5vw,36px);font-weight:900}
 .hero p{margin:0;opacity:.8}
 .sum{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .sum span{background:rgba(255,255,255,.12);border-radius:999px;padding:5px 14px;font-weight:700}
 .bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:10px 16px;border-bottom:1px solid var(--line);z-index:5}
 .bar .wrap{display:flex;gap:8px;flex-wrap:wrap}
-.bar button{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 16px;cursor:pointer}
+.bar button{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--hero);color:var(--ink);border-radius:999px;padding:6px 16px;cursor:pointer}
 .bar button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.bar button:focus-visible{outline:3px solid #2f4fd0;outline-offset:2px}
-main{padding:8px 16px 56px}
-h2{font-size:20px;margin:32px 0 4px}
-.hcard{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:14px 0;overflow:hidden}
-.hh{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
-.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:20px;flex:none}
-.ico.img{object-fit:cover;display:block;background:var(--bg)}
-.sk img{width:20px;height:20px;border-radius:4px;vertical-align:-5px;margin-right:6px}
-.hh b{font-size:18px}.hh small{display:block;color:var(--mute)}
-.cnt{margin-left:auto;display:flex;gap:6px}
-.sb{border-top:1px solid var(--line);padding:6px 0}.sb:first-of-type{border-top:0}
-.sh{padding:6px 16px 0}
-.sk{display:inline-block;background:var(--bg);border-radius:6px;padding:0 8px;font-size:12.5px;font-weight:700;color:var(--mute)}
-.r{display:grid;grid-template-columns:1fr;gap:2px;padding:8px 16px 8px 28px}
-.sb.g .r{padding-left:16px}
-.r+.r{border-top:1px dashed var(--line)}
-.lb small{display:block;color:var(--mute);font-size:12.5px;line-height:1.5}
-.chg{display:flex;gap:8px;align-items:center;font-weight:700;flex-wrap:wrap;font-size:16px}
-.from{color:var(--mute);font-weight:500}
-.tag{border-radius:6px;padding:1px 9px;font-size:13px;font-weight:700}
-.b{background:var(--upbg);color:var(--up)}.n{background:var(--downbg);color:var(--down)}.c{background:var(--chgbg);color:var(--chg)}
-[hidden]{display:none!important}
-.note{color:var(--mute);font-size:13px;margin:20px 0 0}
-@media (max-width:600px){.r{grid-template-columns:1fr}.chg{justify-content:flex-start;white-space:normal}}
-
-.sb{border-top:1px solid var(--line);padding:10px 0 4px}
-.sh{display:flex;align-items:center;gap:12px;padding:0 16px}
-.sh b{font-size:15.5px}
-.sqi{width:40px;height:40px;border-radius:6px;object-fit:cover;flex:none;background:var(--bg)}
+.bar button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+main{padding:8px 16px 64px}
+.sec+.sec{margin-top:48px}
+.gcard{margin:4px 0 22px}
+.gcard h3{font-size:17px;margin:22px 0 8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.hcard{border-bottom:2px solid var(--line);padding:36px 0 26px}
+.hh{display:flex;align-items:center;gap:20px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.ban{width:140px;height:84px;object-fit:cover;object-position:center 20%;box-shadow:0 4px 12px rgba(0,0,0,.45);background:var(--hero);flex:none}
+.hn b{display:block;font-family:"Noto Serif JP",serif;font-size:clamp(24px,5vw,34px);line-height:1.2}
+.hn small{color:var(--mute)}
+.lab{font-weight:900;margin:20px 0 10px;letter-spacing:.05em}
+.sk2{display:flex;gap:16px;align-items:flex-start;margin:0 0 18px}
+.sqi{width:64px;height:64px;border-radius:10px;border:1px solid rgba(255,255,255,.35);object-fit:cover;flex:none;background:var(--hero)}
 .sqi.ph{display:grid;place-items:center;color:var(--mute)}
-.bl{list-style:none;margin:6px 0 4px;padding:0 16px 6px 68px}
-.sb.g .bl{padding-left:20px}
-.r,.r+.r{display:block;border-top:0;padding:4px 0 4px 18px;position:relative}
-.r::before{content:"";position:absolute;left:3px;top:.95em;width:7px;height:7px;border-radius:50%;background:var(--mute)}
-.r[data-k=b]::before{background:var(--up)}.r[data-k=n]::before{background:var(--down)}.r[data-k=c]::before{background:var(--chg)}
-.lb{font-weight:500}
-.chg{display:inline-flex;margin-left:10px;font-size:15px;vertical-align:middle}
-.nt{display:block;color:var(--mute);font-size:12.5px;line-height:1.5}
-@media (max-width:600px){.bl{padding-left:20px}}
-
-.hcard{background:transparent;border:1px solid #5d82c4;border-radius:0;padding:28px 28px 12px;margin:22px 0}
-.hh{background:none;border:0;padding:0 0 18px;gap:20px}
-.hh .ico{width:84px;height:84px;border-radius:0;border:3px solid #0d2552;font-size:34px}
-.ico.em{background:#173b79;font-size:40px}
-.hh b{font-size:24px}
-.cnt{display:none}
-.sb{border-top:1px solid var(--line);padding:22px 0 12px}
-.sb.g{border-top:0;padding-top:0}
-.sqi{width:52px;height:52px;border-radius:10px;border:1px solid rgba(255,255,255,.35)}
-.sh{gap:16px;padding:0}
-.sh b{font-size:17px}
-.bl{list-style:disc;margin:16px 0 4px;padding:0 0 0 40px}
-.sb.g .bl{padding-left:24px;margin-top:0}
-.r,.r+.r{display:list-item;padding:4px 0}
-.r::before{display:none}
-.lb{font-weight:700}.lb::after{content:"："}
-.chg{display:inline;margin-left:0;font-size:15px}
-.from{color:inherit;font-weight:400}
-.chg b{font-weight:700}
-@media (max-width:600px){.hcard{padding:18px 16px 8px}.bl{padding-left:24px}}
-.gcard{margin:4px 0 20px}
-.gcard h3{font-size:17px;margin:20px 0 6px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-.gcard .bl{margin-top:6px}
-.sec+.sec{margin-top:40px}
-.lb::after{content:""}
-.chg{margin-left:12px}
+.skb{flex:1;min-width:0}.skb>b{display:block;font-size:17px;margin-bottom:2px}
+.bl{list-style:disc;margin:0 0 4px;padding-left:22px}
+.r{padding:2px 0;font-weight:700;color:#dbe4f4}.r::marker{color:var(--mute)}
+.tg{font-size:12px;margin-left:8px}.tg.b{color:var(--up)}.tg.n{color:var(--down)}.tg.c{color:var(--chg)}
+.nt{display:block;color:var(--mute);font-size:12.5px;font-weight:400;line-height:1.5}
+.note{color:var(--mute);font-size:13px;margin:28px 0 0}
+[hidden]{display:none!important}
+@media (max-width:600px){.ban{width:96px;height:64px}.sqi{width:52px;height:52px}}
 </style>
 </head>
 <body>
 <header class="hero"><div class="wrap">
 <h1>📝 パッチノート 変更点まとめ</h1>
-<p>数値は「旧 → 新」と増減を表示。色はプレイヤー視点の強化・弱体です。</p>
+<p>変更内容を、ヒーロー・スキルごとにまとめています。</p>
 <div class="sum" id="sum"></div>
 </div></header>
 <div class="bar"><div class="wrap" role="group" aria-label="絞り込み" id="bar"></div></div>
 <main><div class="wrap" id="list"></div>
-<p class="note">※ バフ／ナーフ／調整の分類はこちらで判断したものです。「調整」は強弱を一概に言えない変更や、環境全体に関わる変更です。スキル名は原文の英語表記のままです。（v11）</p>
+<p class="note wrap">※ ▲バフ／▼ナーフ／◆調整の分類は制作者の判断です。スキル名は原文の英語表記のままです。（v12）</p>
 </main>
-
 <script>
-// ic=絵文字（仮アイコン）, sub=補足, s=スキル, l=内容, a=旧, b=新, u=単位, k=b/n/c, t=説明, n=注記
 var D=[
 {G:"🌐 ゲーム全般",h:"ランク",ic:"🏆",l:"ヒーロー解放に必要なポイント",a:35,b:30,u:"pt",k:"b"},
 {G:"🌐 ゲーム全般",h:"基礎ステータス",ic:"💪",l:"基礎武器ダメージ",t:"+4%",k:"b",n:"対象外：Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams, Rat King"},
@@ -132,35 +86,31 @@ var D=[
 {G:"🦸 ヒーロー",h:"ウォーデン",s:"Last Stand",l:"T2強化 DPS",a:50,b:40,u:"",k:"n",p:"+"},
 {G:"🦸 ヒーロー",h:"レイス",sub:"Wraith",s:"Card Trick",l:"T3強化 カード生成速度",t:"+8% を追加",k:"b"}
 ];
-// スキル番号："ヒーロー名/スキル名":番号
 var SN={"アポロ/Riposte":2,"バーバ/Granny Long Legs":2,"バーバ/Feed The Birds":4,"ケルビン/Arctic Beam":3,"ウォーデン/Last Stand":4,"レイス/Card Trick":1};
-var AR={b:"▲",n:"▼",c:"◆"};
 function fmt(x){return Math.round(x*10000)/10000}
 function fn(s){return encodeURIComponent(s.replace(/ /g,'_'))}
 function imgHtml(src,fb,cls){return '<img class="'+cls+'" src="'+src+'" alt="" loading="lazy" data-fb="'+encodeURIComponent(fb)+'" onerror="this.outerHTML=decodeURIComponent(this.dataset.fb)">'}
-function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
-var cards={},order=[];
-D.forEach(function(d){if(!cards[d.h]){cards[d.h]={G:d.G,ic:d.ic,sub:d.sub,rows:[]};order.push(d.h)}var c=cards[d.h];if(d.ic)c.ic=d.ic;if(d.sub)c.sub=d.sub;c.rows.push(d)});
-var cnt={b:0,n:0,c:0};D.forEach(function(d){cnt[d.k]++});
+var AR={b:"▲",n:"▼",c:"◆"};
+function sent(r){var u=r.u||"",p=r.p||"";
+if(r.a!=null){var num=typeof r.a==="number",verb="変更";
+if(num){var up=r.b>r.a;verb=/クールダウン|時間|再出現/.test(r.l)?(up?"延長":"短縮"):(up?"増加":"減少")}
+return r.l+"を"+p+(num?fmt(r.a):r.a)+u+"から"+p+(num?fmt(r.b):r.b)+u+"に"+verb}
+return r.l+"　<b>"+r.t+"</b>"}
+var cards={},order=[],cnt={b:0,n:0,c:0};
+D.forEach(function(d){if(!cards[d.h]){cards[d.h]={G:d.G,sub:d.sub,rows:[]};order.push(d.h)}var c=cards[d.h];if(d.sub)c.sub=d.sub;c.rows.push(d);cnt[d.k]++});
 document.getElementById("sum").innerHTML='<span>▲ バフ '+cnt.b+'</span><span>▼ ナーフ '+cnt.n+'</span><span>◆ 調整 '+cnt.c+'</span>';
-function chgHtml(r){var u=r.u||"",p=r.p||"";
-if(r.a!=null&&typeof r.a==="number"){var df=fmt(r.b-r.a);return '<span class="from">'+p+fmt(r.a)+u+'</span> ⇒ <b>'+p+fmt(r.b)+u+'</b> <span class="tag '+r.k+'">'+AR[r.k]+' '+(df>0?'+':'')+df+u+'</span>'}
-if(r.a!=null)return '<span class="from">'+r.a+'</span> ⇒ <b>'+r.b+'</b> <span class="tag '+r.k+'">'+AR[r.k]+'</span>';
-return '<span class="tag '+r.k+'">'+AR[r.k]+' '+r.t+'</span>'}
 var out="",lastG="";
-order.forEach(function(h){var C=cards[h],c={b:0,n:0,c:0},isH=C.G.indexOf("ヒーロー")>0;
+order.forEach(function(h){var C=cards[h],isH=C.G.indexOf("ヒーロー")>0;
 if(C.G!==lastG){if(lastG)out+='</div>';out+='<div class="sec">';lastG=C.G}
-C.rows.forEach(function(r){c[r.k]++});
-var badge='<div class="ico" style="background:hsl('+hue(h)+',45%,40%)">'+h.charAt(0)+'</div>';
-var icon=C.ic&&!isH?'<div class="ico em">'+C.ic+'</div>':(isH&&C.sub?imgHtml('icons/hero/'+fn(C.sub)+'.png',badge,'ico img'):badge);
-out+=(isH?('<section class="hcard"><div class="hh">'+icon+'<div><b>'+h+'</b>'+(C.sub?'<small>'+C.sub+'</small>':'')+'</div><div class="cnt">'+(c.b?'<span class="tag b">▲'+c.b+'</span>':'')+(c.n?'<span class="tag n">▼'+c.n+'</span>':'')+(c.c?'<span class="tag c">◆'+c.c+'</span>':'')+'</div></div>'):('<section class="gcard"><h3>'+h+'</h3>'));
-var sk={},so=[];C.rows.forEach(function(r){var q=r.s||"";if(!sk[q]){sk[q]=[];so.push(q)}sk[q].push(r)});
+out+=isH?'<section class="hcard"><div class="hh">'+(C.sub?imgHtml('icons/hero/'+fn(C.sub)+'.png','<div class="ban"></div>','ban'):'<div class="ban"></div>')+'<div class="hn"><b>'+h+'</b>'+(C.sub?'<small>'+C.sub+'</small>':'')+'</div></div>':'<section class="gcard"><h3>'+h+'</h3>';
+var sk={},so=[],ab=0;C.rows.forEach(function(r){var q=r.s||"";if(!sk[q]){sk[q]=[];so.push(q)}sk[q].push(r)});
 so.forEach(function(q){var num=SN[h+"/"+q];
-out+='<div class="sb'+(q?'':' g')+'">';
-if(q)out+='<div class="sh">'+imgHtml('icons/ability/45px-'+fn(q)+'.png','<div class="sqi ph">◈</div>','sqi')+'<b>'+(num?num+' - ':'')+q+'</b></div>';
-out+='<ul class="bl">';
-sk[q].forEach(function(r){out+='<li class="r" data-k="'+r.k+'"><span class="lb">'+r.l+'</span><span class="chg">'+chgHtml(r)+'</span>'+(r.n?'<small class="nt">'+r.n+'</small>':'')+'</li>'});
-out+='</ul></div>'});
+out+='<div class="sb">';
+if(isH){if(!q)out+='<div class="lab">基本</div>';else if(!ab){ab=1;out+='<div class="lab">アビリティ</div>'}}
+var ul='<ul class="bl">'+sk[q].map(function(r){return '<li class="r" data-k="'+r.k+'">'+sent(r)+'<span class="tg '+r.k+'">'+AR[r.k]+'</span>'+(r.n?'<small class="nt">'+r.n+'</small>':'')+'</li>'}).join('')+'</ul>';
+if(q)out+='<div class="sk2">'+imgHtml('icons/ability/45px-'+fn(q)+'.png','<div class="sqi ph">◈</div>','sqi')+'<div class="skb"><b>'+(num?num+' - ':'')+q+'</b>'+ul+'</div></div>';
+else out+=ul;
+out+='</div>'});
 out+='</section>'});
 out+='</div>';
 document.getElementById("list").innerHTML=out;
@@ -168,7 +118,7 @@ var bar=document.getElementById("bar");
 [["all","すべて"],["b","▲ バフ"],["n","▼ ナーフ"],["c","◆ 調整"]].forEach(function(f){var x=document.createElement("button");x.textContent=f[1];x.setAttribute("aria-pressed",f[0]==="all");
 x.onclick=function(){[].forEach.call(bar.children,function(y){y.setAttribute("aria-pressed","false")});x.setAttribute("aria-pressed","true");
 [].forEach.call(document.querySelectorAll(".r"),function(r){r.hidden=f[0]!=="all"&&r.dataset.k!==f[0]});
-["sb","hcard","gcard","sec"].forEach(function(cl){[].forEach.call(document.querySelectorAll("."+cl),function(s){s.hidden=!s.querySelector(".r:not([hidden])")})})};bar.appendChild(x)});
+["sk2","sb","hcard","gcard","sec"].forEach(function(cl){[].forEach.call(document.querySelectorAll("."+cl),function(s){s.hidden=!s.querySelector(".r:not([hidden])")})})};bar.appendChild(x)});
 </script>
 </body>
 </html>
