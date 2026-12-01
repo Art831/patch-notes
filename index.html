@@ -29,6 +29,8 @@ h2{font-size:20px;margin:32px 0 4px}
 .hcard{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:14px 0;overflow:hidden}
 .hh{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
 .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:20px;flex:none}
+.ico.img{object-fit:cover;display:block;background:var(--bg)}
+.sk img{width:20px;height:20px;border-radius:4px;vertical-align:-5px;margin-right:6px}
 .hh b{font-size:18px}.hh small{display:block;color:var(--mute)}
 .cnt{margin-left:auto;display:flex;gap:6px}
 .sb{border-top:1px solid var(--line);padding:6px 0}.sb:first-of-type{border-top:0}
@@ -55,7 +57,7 @@ h2{font-size:20px;margin:32px 0 4px}
 </div></header>
 <div class="bar"><div class="wrap" role="group" aria-label="絞り込み" id="bar"></div></div>
 <main><div class="wrap" id="list"></div>
-<p class="note">※ バフ／ナーフ／調整の分類はこちらで判断したものです。「調整」は強弱を一概に言えない変更や、環境全体に関わる変更です。アイコンは仮のものです。スキル名は原文の英語表記のままです。</p>
+<p class="note">※ バフ／ナーフ／調整の分類はこちらで判断したものです。「調整」は強弱を一概に言えない変更や、環境全体に関わる変更です。スキル名は原文の英語表記のままです。（画像対応版 v3）</p>
 </main>
 
 <script>
@@ -94,6 +96,8 @@ var D=[
 var SN={"アポロ/Riposte":2,"バーバ/Granny Long Legs":2,"バーバ/Feed The Birds":4,"ケルビン/Arctic Beam":3,"ウォーデン/Last Stand":4,"レイス/Card Trick":1};
 var AR={b:"▲",n:"▼",c:"◆"};
 function fmt(x){return Math.round(x*10000)/10000}
+function fn(s){return encodeURIComponent(s.replace(/ /g,'_'))}
+function imgHtml(src,fb,cls){return '<img class="'+cls+'" src="'+src+'" alt="" loading="lazy" data-fb="'+encodeURIComponent(fb)+'" onerror="this.outerHTML=decodeURIComponent(this.dataset.fb)">'}
 function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
 var cards={},order=[];
 D.forEach(function(d){if(!cards[d.h]){cards[d.h]={G:d.G,ic:d.ic,sub:d.sub,rows:[]};order.push(d.h)}var c=cards[d.h];if(d.ic)c.ic=d.ic;if(d.sub)c.sub=d.sub;c.rows.push(d)});
@@ -107,10 +111,11 @@ var out="",lastG="";
 order.forEach(function(h){var C=cards[h],c={b:0,n:0,c:0},isH=C.G.indexOf("ヒーロー")>0;
 if(C.G!==lastG){if(lastG)out+='</div>';out+='<div class="sec"><h2>'+C.G+'</h2>';lastG=C.G}
 C.rows.forEach(function(r){c[r.k]++});
-var icon=C.ic&&!isH?'<div class="ico" style="background:var(--bg);font-size:24px">'+C.ic+'</div>':'<div class="ico" style="background:hsl('+hue(h)+',45%,40%)">'+h.charAt(0)+'</div>';
+var badge='<div class="ico" style="background:hsl('+hue(h)+',45%,40%)">'+h.charAt(0)+'</div>';
+var icon=C.ic&&!isH?'<div class="ico" style="background:var(--bg);font-size:24px">'+C.ic+'</div>':(isH&&C.sub?imgHtml('icons/hero/'+fn(C.sub)+'.png',badge,'ico img'):badge);
 out+='<section class="hcard"><div class="hh">'+icon+'<div><b>'+h+'</b>'+(C.sub?'<small>'+C.sub+'</small>':'')+'</div><div class="cnt">'+(c.b?'<span class="tag b">▲'+c.b+'</span>':'')+(c.n?'<span class="tag n">▼'+c.n+'</span>':'')+(c.c?'<span class="tag c">◆'+c.c+'</span>':'')+'</div></div>';
 var sk={},so=[];C.rows.forEach(function(r){var q=r.s||"";if(!sk[q]){sk[q]=[];so.push(q)}sk[q].push(r)});
-so.forEach(function(q){out+='<div class="sb'+(q?'':' g')+'">'+(q?'<div class="sh"><span class="sk">◈ '+q+(SN[h+"/"+q]?'（'+SN[h+"/"+q]+'番）':'')+'</span></div>':'');
+so.forEach(function(q){out+='<div class="sb'+(q?'':' g')+'">'+(q?'<div class="sh"><span class="sk">'+imgHtml('icons/ability/45px-'+fn(q)+'.png','◈ ','si')+q+(SN[h+"/"+q]?'（'+SN[h+"/"+q]+'番）':'')+'</span></div>':'');
 sk[q].forEach(function(r){out+='<div class="r" data-k="'+r.k+'"><div class="lb">'+r.l+(r.n?'<small>'+r.n+'</small>':'')+'</div><div class="chg">'+chgHtml(r)+'</div></div>'});
 out+='</div>'});
 out+='</section>'});
