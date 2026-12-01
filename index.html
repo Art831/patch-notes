@@ -6,10 +6,8 @@
 <title>パッチノート 変更点まとめ</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
 <style>
-:root{--bg:#eef1f5;--card:#fff;--ink:#18212d;--mute:#5f6b7a;--line:#d9e0e8;--up:#16825a;--upbg:#dff3ea;--down:#c23b32;--downbg:#fbe4e1;--chg:#8a5a00;--chgbg:#fcefd0;--hero:#1b2a4a;
+:root{--bg:#1b4487;--card:transparent;--ink:#eaeef5;--mute:#b6c6e3;--line:#4d74b8;--up:#62e2a8;--upbg:rgba(98,226,168,.16);--down:#ff8f86;--downbg:rgba(255,143,134,.16);--chg:#ffd57d;--chgbg:rgba(255,213,125,.16);--hero:#133170;color-scheme:dark;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1520;--card:#18212f;--ink:#e8edf3;--mute:#9aa6b5;--line:#2a3649;--up:#4cc795;--upbg:#14382b;--down:#ff8077;--downbg:#40201f;--chg:#f0c36a;--chgbg:#3d3115;--hero:#0a1020}}
-:root[data-theme="dark"]{--bg:#0f1520;--card:#18212f;--ink:#e8edf3;--mute:#9aa6b5;--line:#2a3649;--up:#4cc795;--upbg:#14382b;--down:#ff8077;--downbg:#40201f;--chg:#f0c36a;--chgbg:#3d3115;--hero:#0a1020}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;line-height:1.6;font-size:15px}
@@ -62,6 +60,27 @@ h2{font-size:20px;margin:32px 0 4px}
 .chg{display:inline-flex;margin-left:10px;font-size:15px;vertical-align:middle}
 .nt{display:block;color:var(--mute);font-size:12.5px;line-height:1.5}
 @media (max-width:600px){.bl{padding-left:20px}}
+
+.hcard{background:transparent;border:1px solid #5d82c4;border-radius:0;padding:28px 28px 12px;margin:22px 0}
+.hh{background:none;border:0;padding:0 0 18px;gap:20px}
+.hh .ico{width:84px;height:84px;border-radius:0;border:3px solid #0d2552;font-size:34px}
+.ico.em{background:#173b79;font-size:40px}
+.hh b{font-size:24px}
+.cnt{display:none}
+.sb{border-top:1px solid var(--line);padding:22px 0 12px}
+.sb.g{border-top:0;padding-top:0}
+.sqi{width:52px;height:52px;border-radius:0}
+.sh{gap:16px;padding:0}
+.sh b{font-size:17px}
+.bl{list-style:disc;margin:16px 0 4px;padding:0 0 0 40px}
+.sb.g .bl{padding-left:24px;margin-top:0}
+.r,.r+.r{display:list-item;padding:4px 0}
+.r::before{display:none}
+.lb{font-weight:700}.lb::after{content:"："}
+.chg{display:inline;margin-left:0;font-size:15px}
+.from{color:inherit;font-weight:400}
+.chg b{font-weight:700}
+@media (max-width:600px){.hcard{padding:18px 16px 8px}.bl{padding-left:24px}}
 </style>
 </head>
 <body>
@@ -72,7 +91,7 @@ h2{font-size:20px;margin:32px 0 4px}
 </div></header>
 <div class="bar"><div class="wrap" role="group" aria-label="絞り込み" id="bar"></div></div>
 <main><div class="wrap" id="list"></div>
-<p class="note">※ バフ／ナーフ／調整の分類はこちらで判断したものです。「調整」は強弱を一概に言えない変更や、環境全体に関わる変更です。スキル名は原文の英語表記のままです。（v4）</p>
+<p class="note">※ バフ／ナーフ／調整の分類はこちらで判断したものです。「調整」は強弱を一概に言えない変更や、環境全体に関わる変更です。スキル名は原文の英語表記のままです。（v7 LoL風・青）</p>
 </main>
 
 <script>
@@ -119,20 +138,20 @@ D.forEach(function(d){if(!cards[d.h]){cards[d.h]={G:d.G,ic:d.ic,sub:d.sub,rows:[
 var cnt={b:0,n:0,c:0};D.forEach(function(d){cnt[d.k]++});
 document.getElementById("sum").innerHTML='<span>▲ バフ '+cnt.b+'</span><span>▼ ナーフ '+cnt.n+'</span><span>◆ 調整 '+cnt.c+'</span>';
 function chgHtml(r){var u=r.u||"",p=r.p||"";
-if(r.a!=null&&typeof r.a==="number"){var df=fmt(r.b-r.a);return '<span class="from">'+p+fmt(r.a)+u+'</span> → '+p+fmt(r.b)+u+' <span class="tag '+r.k+'">'+AR[r.k]+' '+(df>0?'+':'')+df+u+'</span>'}
-if(r.a!=null)return '<span class="from">'+r.a+'</span> → '+r.b+' <span class="tag '+r.k+'">'+AR[r.k]+'</span>';
+if(r.a!=null&&typeof r.a==="number"){var df=fmt(r.b-r.a);return '<span class="from">'+p+fmt(r.a)+u+'</span> ⇒ <b>'+p+fmt(r.b)+u+'</b> <span class="tag '+r.k+'">'+AR[r.k]+' '+(df>0?'+':'')+df+u+'</span>'}
+if(r.a!=null)return '<span class="from">'+r.a+'</span> ⇒ <b>'+r.b+'</b> <span class="tag '+r.k+'">'+AR[r.k]+'</span>';
 return '<span class="tag '+r.k+'">'+AR[r.k]+' '+r.t+'</span>'}
 var out="",lastG="";
 order.forEach(function(h){var C=cards[h],c={b:0,n:0,c:0},isH=C.G.indexOf("ヒーロー")>0;
 if(C.G!==lastG){if(lastG)out+='</div>';out+='<div class="sec"><h2>'+C.G+'</h2>';lastG=C.G}
 C.rows.forEach(function(r){c[r.k]++});
 var badge='<div class="ico" style="background:hsl('+hue(h)+',45%,40%)">'+h.charAt(0)+'</div>';
-var icon=C.ic&&!isH?'<div class="ico" style="background:var(--bg);font-size:24px">'+C.ic+'</div>':(isH&&C.sub?imgHtml('icons/hero/'+fn(C.sub)+'.png',badge,'ico img'):badge);
+var icon=C.ic&&!isH?'<div class="ico em">'+C.ic+'</div>':(isH&&C.sub?imgHtml('icons/hero/'+fn(C.sub)+'.png',badge,'ico img'):badge);
 out+='<section class="hcard"><div class="hh">'+icon+'<div><b>'+h+'</b>'+(C.sub?'<small>'+C.sub+'</small>':'')+'</div><div class="cnt">'+(c.b?'<span class="tag b">▲'+c.b+'</span>':'')+(c.n?'<span class="tag n">▼'+c.n+'</span>':'')+(c.c?'<span class="tag c">◆'+c.c+'</span>':'')+'</div></div>';
 var sk={},so=[];C.rows.forEach(function(r){var q=r.s||"";if(!sk[q]){sk[q]=[];so.push(q)}sk[q].push(r)});
 so.forEach(function(q){var num=SN[h+"/"+q];
 out+='<div class="sb'+(q?'':' g')+'">';
-if(q)out+='<div class="sh">'+imgHtml('icons/ability/45px-'+fn(q)+'.png','<div class="sqi ph">◈</div>','sqi')+'<b>'+q+(num?'（'+num+'番）':'')+'</b></div>';
+if(q)out+='<div class="sh">'+imgHtml('icons/ability/45px-'+fn(q)+'.png','<div class="sqi ph">◈</div>','sqi')+'<b>'+(num?num+' - ':'')+q+'</b></div>';
 out+='<ul class="bl">';
 sk[q].forEach(function(r){out+='<li class="r" data-k="'+r.k+'"><span class="lb">'+r.l+'</span><span class="chg">'+chgHtml(r)+'</span>'+(r.n?'<small class="nt">'+r.n+'</small>':'')+'</li>'});
 out+='</ul></div>'});
