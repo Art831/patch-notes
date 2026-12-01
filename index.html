@@ -47,6 +47,21 @@ h2{font-size:20px;margin:32px 0 4px}
 [hidden]{display:none!important}
 .note{color:var(--mute);font-size:13px;margin:20px 0 0}
 @media (max-width:600px){.r{grid-template-columns:1fr}.chg{justify-content:flex-start;white-space:normal}}
+
+.sb{border-top:1px solid var(--line);padding:10px 0 4px}
+.sh{display:flex;align-items:center;gap:12px;padding:0 16px}
+.sh b{font-size:15.5px}
+.sqi{width:40px;height:40px;border-radius:6px;object-fit:cover;flex:none;background:var(--bg)}
+.sqi.ph{display:grid;place-items:center;color:var(--mute)}
+.bl{list-style:none;margin:6px 0 4px;padding:0 16px 6px 68px}
+.sb.g .bl{padding-left:20px}
+.r,.r+.r{display:block;border-top:0;padding:4px 0 4px 18px;position:relative}
+.r::before{content:"";position:absolute;left:3px;top:.95em;width:7px;height:7px;border-radius:50%;background:var(--mute)}
+.r[data-k=b]::before{background:var(--up)}.r[data-k=n]::before{background:var(--down)}.r[data-k=c]::before{background:var(--chg)}
+.lb{font-weight:500}
+.chg{display:inline-flex;margin-left:10px;font-size:15px;vertical-align:middle}
+.nt{display:block;color:var(--mute);font-size:12.5px;line-height:1.5}
+@media (max-width:600px){.bl{padding-left:20px}}
 </style>
 </head>
 <body>
@@ -57,7 +72,7 @@ h2{font-size:20px;margin:32px 0 4px}
 </div></header>
 <div class="bar"><div class="wrap" role="group" aria-label="絞り込み" id="bar"></div></div>
 <main><div class="wrap" id="list"></div>
-<p class="note">※ バフ／ナーフ／調整の分類はこちらで判断したものです。「調整」は強弱を一概に言えない変更や、環境全体に関わる変更です。スキル名は原文の英語表記のままです。（画像対応版 v3）</p>
+<p class="note">※ バフ／ナーフ／調整の分類はこちらで判断したものです。「調整」は強弱を一概に言えない変更や、環境全体に関わる変更です。スキル名は原文の英語表記のままです。（v4）</p>
 </main>
 
 <script>
@@ -115,9 +130,12 @@ var badge='<div class="ico" style="background:hsl('+hue(h)+',45%,40%)">'+h.charA
 var icon=C.ic&&!isH?'<div class="ico" style="background:var(--bg);font-size:24px">'+C.ic+'</div>':(isH&&C.sub?imgHtml('icons/hero/'+fn(C.sub)+'.png',badge,'ico img'):badge);
 out+='<section class="hcard"><div class="hh">'+icon+'<div><b>'+h+'</b>'+(C.sub?'<small>'+C.sub+'</small>':'')+'</div><div class="cnt">'+(c.b?'<span class="tag b">▲'+c.b+'</span>':'')+(c.n?'<span class="tag n">▼'+c.n+'</span>':'')+(c.c?'<span class="tag c">◆'+c.c+'</span>':'')+'</div></div>';
 var sk={},so=[];C.rows.forEach(function(r){var q=r.s||"";if(!sk[q]){sk[q]=[];so.push(q)}sk[q].push(r)});
-so.forEach(function(q){out+='<div class="sb'+(q?'':' g')+'">'+(q?'<div class="sh"><span class="sk">'+imgHtml('icons/ability/45px-'+fn(q)+'.png','◈ ','si')+q+(SN[h+"/"+q]?'（'+SN[h+"/"+q]+'番）':'')+'</span></div>':'');
-sk[q].forEach(function(r){out+='<div class="r" data-k="'+r.k+'"><div class="lb">'+r.l+(r.n?'<small>'+r.n+'</small>':'')+'</div><div class="chg">'+chgHtml(r)+'</div></div>'});
-out+='</div>'});
+so.forEach(function(q){var num=SN[h+"/"+q];
+out+='<div class="sb'+(q?'':' g')+'">';
+if(q)out+='<div class="sh">'+imgHtml('icons/ability/45px-'+fn(q)+'.png','<div class="sqi ph">◈</div>','sqi')+'<b>'+q+(num?'（'+num+'番）':'')+'</b></div>';
+out+='<ul class="bl">';
+sk[q].forEach(function(r){out+='<li class="r" data-k="'+r.k+'"><span class="lb">'+r.l+'</span><span class="chg">'+chgHtml(r)+'</span>'+(r.n?'<small class="nt">'+r.n+'</small>':'')+'</li>'});
+out+='</ul></div>'});
 out+='</section>'});
 out+='</div>';
 document.getElementById("list").innerHTML=out;
