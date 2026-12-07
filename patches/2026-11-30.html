@@ -121,17 +121,29 @@ body{background:#00061C;min-height:100vh}
 .tp:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .sb .bl>li.r,.sb.g .bl>li.r{padding-left:0}
 .notice a{color:inherit;text-decoration:underline}
+.lb,.nt{word-break:keep-all;overflow-wrap:break-word;line-break:strict;text-wrap:pretty}
+@media (max-width:600px){
+.bar{padding:8px 12px}
+.bar .wrap{flex-wrap:nowrap;overflow-x:auto;gap:6px}
+.bar button{padding:5px 12px;font-size:13px;white-space:nowrap;flex:none}
+.r{line-height:1.8}
+}
+.tp,.tp.on{border-color:#ffd57d}
+.nw{white-space:nowrap}
+.hero h1{word-break:keep-all;text-wrap:balance}
+.hn b{font-family:"Noto Sans JP",system-ui,sans-serif;font-weight:900;font-size:clamp(26px,8vw,64px);line-height:1;text-transform:uppercase;letter-spacing:.01em}
+@media (max-width:600px){.hh{gap:14px}.hh .ico{width:64px;height:64px;font-size:26px}}
 </style>
 </head>
 <body>
 <header class="hero"><div class="wrap">
-<h1>Deadlock パッチノート（非公式）</h1>
+<h1>Deadlock パッチノート<span class="nw">（非公式）</span></h1>
 <p class="notice">当ページはValve社が開発中の新作MOBAシューター「Deadlock」の非公式ページです。<br>掲載されている画像や内容の著作権及びその他の知的財産権は当該の提供元に帰属しています。<br>当ページに関するご連絡はこちら⇒あるとえとら <a href="https://x.com/Art_EtrA" target="_blank" rel="noopener">https://x.com/Art_EtrA</a></p>
 <nav class="toc" id="toc"></nav>
 </div></header>
 <div class="bar"><div class="wrap" role="group" aria-label="絞り込み" id="bar"></div></div>
 <main><div class="wrap"><h2 class="at">2026年11月30日 パッチノート翻訳</h2><div class="sum" id="sum"></div></div><div class="wrap" id="list"></div>
-<p class="note">v34</p>
+<p class="note">v38</p>
 </main>
 
 <script src="patches.js"></script>
@@ -150,13 +162,16 @@ var SN={"Abrams/Siphon Life": 1, "Abrams/Shoulder Charge": 2, "Abrams/Infernal R
 var FORM={};
 var ENJP={"バーバ":"Baba","デッドマン・ダニー":"Deadman Danny"};
 var AR={b:"▲",n:"▼",c:"◆"};
-function cut(p){if(p.length<=56)return [p];var best=-1,bd=1e9,dep=0;for(var i=0;i<p.length;i++){var c=p.charAt(i);if(c==='（')dep++;else if(c==='）')dep--;else if(c==='、'&&!dep&&i>=12&&p.length-i-1>=12){var d=Math.abs(i+1-p.length/2);if(d<bd){bd=d;best=i}}}
+var MOB=!!(window.matchMedia&&matchMedia('(max-width:600px)').matches),CL=MOB?24:56,CM=MOB?8:12;
+var SEG=(window.Intl&&Intl.Segmenter)?new Intl.Segmenter('ja',{granularity:'word'}):null;
+function wb(t){if(!SEG)return t;var o=[],it=SEG.segment(t);for(var x of it)o.push(x.segment);return o.join('<wbr>')}
+function cut(p){if(p.length<=CL)return [p];var best=-1,bd=1e9,dep=0;for(var i=0;i<p.length;i++){var c=p.charAt(i);if(c==='（')dep++;else if(c==='）')dep--;else if(c==='、'&&!dep&&i>=CM&&p.length-i-1>=CM){var d=Math.abs(i+1-p.length/2);if(d<bd){bd=d;best=i}}}
 return best<0?[p]:cut(p.slice(0,best+1)).concat(cut(p.slice(best+1)))}
 function brk(t){t=t.replace(/。$/,'');
-t=t.replace(/（([^）]*)）(?=$|。)/g,function(m,c){return /[ぁ-ん]$/.test(c)&&c.length>=6?'<br>（'+c+'）':m});
+t=t.replace(/（([^）]*)）/g,function(m,c,off,str){var nx=str.charAt(off+m.length);return (nx===''||nx==='。')&&/[ぁ-ん]$/.test(c)&&c.length>=6?'<br>（'+c+'）':m});
 t=t.replace(/。(?=.)/g,'。<br>');
-t=t.replace(/(<br>)+/g,'<br>').replace(/^<br>|<br>$/g,'');
-return t.split('<br>').reduce(function(a,p){return a.concat(cut(p))},[]).join('<br>')}
+t=t.replace(/）<br>(?=[。、，])/g,'）').replace(/(<br>)+/g,'<br>').replace(/^<br>|<br>$/g,'');
+return t.split('<br>').reduce(function(a,p){return a.concat(cut(p))},[]).map(wb).join('<br>')}
 function fmt(x){return Math.round(x*10000)/10000}
 function fn(s){return encodeURIComponent(s.replace(/ /g,'_'))}
 function imgHtml(src,fb,cls){return '<img class="'+cls+'" src="'+src+'" alt="" loading="lazy" data-fb="'+encodeURIComponent(fb)+'" onerror="this.outerHTML=decodeURIComponent(this.dataset.fb)">'}
@@ -181,7 +196,7 @@ so.forEach(function(q){var num=SN[h+"/"+q];
 out+='<div class="sb'+(q?'':' g')+'">';
 if(q)out+='<div class="sh">'+imgHtml('icons/ability/45px-'+fn(q)+'.png','<div class="sqi ph">◈</div>','sqi')+'<b>'+(num?num+' - ':'')+q+(FORM[h+"/"+q]?'<span class="fm">'+FORM[h+"/"+q]+'</span>':'')+'</b></div>';
 out+='<ul class="bl">';
-sk[q].forEach(function(r){out+='<li class="r" data-k="'+r.k+'"><span class="lb">'+(r.a==null?brk(r.l):r.l)+'</span><span class="chg'+(r.a!=null?' num':'')+'">'+chgHtml(r)+'</span>'+(r.n?'<small class="nt">'+r.n+'</small>':'')+'</li>'});
+sk[q].forEach(function(r){out+='<li class="r" data-k="'+r.k+'"><span class="lb">'+(r.a==null?brk(r.l):wb(r.l))+'</span><span class="chg'+(r.a!=null?' num':'')+'">'+chgHtml(r)+'</span>'+(r.n?'<small class="nt">'+r.n+'</small>':'')+'</li>'});
 out+='</ul></div>'});
 out+='</section>'});
 out+='</div>';
