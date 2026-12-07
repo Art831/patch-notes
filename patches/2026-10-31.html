@@ -133,6 +133,9 @@ body{background:#00061C;min-height:100vh}
 .hs .kb{color:var(--up)}.hs .kn{color:var(--down)}.hs .kc{color:var(--chg)}
 .hh .ico{border-color:#fff}
 .hh .ico.img{background:transparent}
+.hi{width:84px;height:84px;padding:2px;flex:none;background:rgba(255,255,255,.85);clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+.hh .hi .ico,.hh .hi .ico.img{display:block;width:100%;height:100%;border:0;border-radius:0;background:linear-gradient(155deg,#12315f,#071634);clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+@media (max-width:600px){.hi{width:64px;height:64px;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}.hh .hi .ico,.hh .hi .ico.img{clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}}
 </style>
 </head>
 <body>
@@ -143,7 +146,7 @@ body{background:#00061C;min-height:100vh}
 </div></header>
 <div class="bar"><div class="wrap" role="group" aria-label="絞り込み" id="bar"></div></div>
 <main><div class="wrap"><h2 class="at">2026年10月31日 パッチノート翻訳</h2><div class="sum" id="sum"></div></div><div class="wrap" id="list"></div>
-<p class="note">v42</p>
+<p class="note">v43</p>
 </main>
 
 <script src="patches.js"></script>
@@ -181,7 +184,7 @@ order.forEach(function(K){var C=cards[K],h=K.split("|")[1],c={b:0,n:0,c:0},isH=C
 if(C.G!==lastG){if(lastG)out+='</div>';out+='<div class="sec'+(C.G.indexOf("アイテム")>0?' items':'')+'">';lastG=C.G}
 C.rows.forEach(function(r){c[r.k]++});
 var badge='<div class="ico" style="background:hsl('+hue(h)+',45%,40%)">'+h.charAt(0)+'</div>';
-var icon=C.ic&&!isH?'<div class="ico em">'+C.ic+'</div>':(isH?imgHtml('icons/hero/'+fn(ENJP[h]||h)+'.png',badge,'ico img'):badge);
+var icon=C.ic&&!isH?'<div class="ico em">'+C.ic+'</div>':(isH?'<div class="hi">'+imgHtml('icons/hero/'+fn(ENJP[h]||h)+'.png',badge,'ico img')+'</div>':badge);
 out+=(isH?('<section class="hcard"><div class="hh">'+icon+'<div><b>'+h+'</b>'+(C.sub?'<small>'+C.sub+'</small>':'')+'<div class="hs">'+(c.b?'<span><i class="kb">▲</i>バフ '+c.b+'</span>':'')+(c.n?'<span><i class="kn">▼</i>ナーフ '+c.n+'</span>':'')+(c.c?'<span><i class="kc">◆</i>調整 '+c.c+'</span>':'')+'</div></div><div class="cnt">'+(c.b?'<span class="tag b">▲'+c.b+'</span>':'')+(c.n?'<span class="tag n">▼'+c.n+'</span>':'')+(c.c?'<span class="tag c">◆'+c.c+'</span>':'')+'</div></div>'):('<section class="gcard'+(C.G.indexOf("アイテム")>0?' item':'')+'"><h3>'+(C.G.indexOf("アイテム")>0?imgHtml('icons/item/144px-'+fn(h)+'.png','','itm'):'')+h+'</h3>'));
 var sk={},so=[];C.rows.forEach(function(r){var q=r.s||"";if(!sk[q]){sk[q]=[];so.push(q)}sk[q].push(r)});
 so.forEach(function(q){var num=SN[h+"/"+q];
