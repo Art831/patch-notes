@@ -142,6 +142,12 @@ body{background:#00061C;min-height:100vh}
 @media (max-width:600px){.si{width:52px;height:52px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}.si .sqi{clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}}
 .si{width:52px;height:52px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
 .si .sqi{clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.bar button:nth-child(2),.sum span:nth-child(1){color:var(--up)}
+.bar button:nth-child(3),.sum span:nth-child(2){color:var(--down)}
+.bar button:nth-child(4),.sum span:nth-child(3){color:var(--chg)}
+.bar button:nth-child(2)[aria-pressed="true"]{background:rgba(98,226,168,.18);border-color:var(--up);color:var(--up)}
+.bar button:nth-child(3)[aria-pressed="true"]{background:rgba(255,143,134,.18);border-color:var(--down);color:var(--down)}
+.bar button:nth-child(4)[aria-pressed="true"]{background:rgba(255,213,125,.18);border-color:var(--chg);color:var(--chg)}
 </style>
 </head>
 <body>

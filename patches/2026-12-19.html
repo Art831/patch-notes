@@ -158,6 +158,12 @@ body{background:#00061C;min-height:100vh}
 .ev-sec p{margin:0 0 14px;line-height:1.95;font-weight:500;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
 .ev-period{padding:12px 16px;border:1px solid var(--line);background:rgba(255,255,255,.05)}
 .ssn{margin:0 0 8px;padding:6px 10px;border:1px solid #ffd57d;border-radius:8px;background:rgba(255,213,125,.12);color:#ffd57d;font-weight:700;font-size:13px;line-height:1.4;text-align:center}
+.bar button:nth-child(2),.sum span:nth-child(1){color:var(--up)}
+.bar button:nth-child(3),.sum span:nth-child(2){color:var(--down)}
+.bar button:nth-child(4),.sum span:nth-child(3){color:var(--chg)}
+.bar button:nth-child(2)[aria-pressed="true"]{background:rgba(98,226,168,.18);border-color:var(--up);color:var(--up)}
+.bar button:nth-child(3)[aria-pressed="true"]{background:rgba(255,143,134,.18);border-color:var(--down);color:var(--down)}
+.bar button:nth-child(4)[aria-pressed="true"]{background:rgba(255,213,125,.18);border-color:var(--chg);color:var(--chg)}
 </style>
 </head>
 <body>
@@ -169,7 +175,7 @@ body{background:#00061C;min-height:100vh}
 <div class="bar"><p class="ssn">ストリートブロウル限定のホットフィックスです。通常のマッチには影響しません。</p><div class="wrap" role="group" aria-label="絞り込み" id="bar"></div></div>
 <main><div class="wrap"><h2 class="at">2026年12月19日 パッチノート翻訳</h2><div class="sum" id="sum"></div></div><div class="wrap" id="list"></div>
 
-<p class="note">v50</p>
+<p class="note">v52</p>
 </main>
 
 <script src="patches.js"></script>
@@ -191,7 +197,7 @@ var ENJP={"バーバ":"Baba","デッドマン・ダニー":"Deadman Danny"};
 var AR={b:"▲",n:"▼",c:"◆"};
 var MOB=!!(window.matchMedia&&matchMedia('(max-width:600px)').matches),CL=MOB?24:56,CM=MOB?8:12;
 var SEG=(window.Intl&&Intl.Segmenter)?new Intl.Segmenter('ja',{granularity:'word'}):null;
-function wb(t){if(!SEG)return t;var o=[],it=SEG.segment(t);for(var x of it)o.push(x.segment);return o.join('<wbr>')}
+function wb(t){if(!SEG)return t;var o=[],it=SEG.segment(t);for(var x of it){var s=x.segment;if(o.length&&/^[、。，．,.）」』］】〕〉》！？!?ー々ゝゞぁぃぅぇぉっゃゅょァィゥェォッャュョ%％]/.test(s))o[o.length-1]+=s;else if(o.length&&/[（「『［【〔〈《]$/.test(o[o.length-1]))o[o.length-1]+=s;else o.push(s)}return o.join('<wbr>')}
 function cut(p){if(p.length<=CL)return [p];var best=-1,bd=1e9,dep=0;for(var i=0;i<p.length;i++){var c=p.charAt(i);if(c==='（')dep++;else if(c==='）')dep--;else if(c==='、'&&!dep&&i>=CM&&p.length-i-1>=CM){var d=Math.abs(i+1-p.length/2);if(d<bd){bd=d;best=i}}}
 return best<0?[p]:cut(p.slice(0,best+1)).concat(cut(p.slice(best+1)))}
 function brk(t){t=t.replace(/。$/,'');
