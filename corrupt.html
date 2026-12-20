@@ -165,10 +165,14 @@ body{background:#00061C;min-height:100vh}
 <nav class="toc"><a class="tp" href="./">← 最新のパッチノートへ</a></nav>
 </div></header>
 <main><div class="wrap" id="corrupt-slot"></div>
-<p class="note">v11</p></main>
+<p class="note">v12</p></main>
 <script>
 (function(){var s=document.getElementById('corrupt-slot');if(!s)return;var b=document.querySelector('.bar');s.style.setProperty('--barh',(b?b.offsetHeight:0)+'px');
-fetch('corrupt-list.html').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){s.innerHTML=h}).catch(function(){s.innerHTML='<p class="note">コラプト一覧を読み込めませんでした。</p>'})})();
+fetch('corrupt-list.html').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){s.innerHTML=h;
+var st=s.querySelector('.cs-sticky'),sc=st&&st.querySelector('.cs-scroll');
+if(sc){var chk=function(){st.classList.toggle('end',sc.scrollLeft+sc.clientWidth>=sc.scrollWidth-4)};sc.addEventListener('scroll',chk,{passive:true});chk();
+if('IntersectionObserver' in window){var done=0;new IntersectionObserver(function(e,o){if(!done&&e[0].isIntersecting&&sc.scrollWidth>sc.clientWidth+4){done=1;sc.scrollTo({left:60,behavior:'smooth'});setTimeout(function(){sc.scrollTo({left:0,behavior:'smooth'})},700);o.disconnect()}},{threshold:1}).observe(st)}}
+}).catch(function(){s.innerHTML='<p class="note">コラプト一覧を読み込めませんでした。</p>'})})();
 </script>
 </body>
 </html>

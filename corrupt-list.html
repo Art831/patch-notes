@@ -20,11 +20,7 @@
 .cs-card .same{font-weight:500}
 .cs-intro{margin:6px 0 16px;line-height:1.9;font-weight:500}
 .cs-intro .rd{color:var(--down);font-weight:900}
-.cs-sticky{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--barh,0px));z-index:5;display:flex;flex-wrap:wrap;gap:3px 5px;align-items:center;padding:6px 8px;margin-bottom:14px;background:rgba(0,6,28,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--line)}
-.cs-sticky .dl{font-size:11px;font-weight:700;color:var(--mute);margin-right:4px;white-space:nowrap}
-.cs-sticky span:not(.dl){font-size:11px;font-weight:700;line-height:1.6;color:var(--down);background:rgba(255,143,134,.1);padding:0 7px;white-space:nowrap}
-@media (max-width:600px){.cs-sticky{flex-wrap:nowrap;overflow-x:auto}.cs-sticky span{flex:none}}
-.cs-grid+.cs-grid{margin-top:30px}
+@media (max-width:600px){.cs-grid+.cs-grid{margin-top:30px}
 .cs-card .it{position:relative;width:52px;height:52px;flex:none;background:linear-gradient(155deg,#12315f,#071634)}
 .cs-card .it img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .cs-card .hh{gap:12px}
@@ -32,11 +28,25 @@
 .cs-debuff{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 6px}
 .cs-debuff .dl{font-size:12.5px;color:var(--mute);font-weight:700;margin-right:4px}
 .cs-debuff span:not(.dl){border:1px solid var(--line);border-radius:999px;padding:2px 11px;font-size:12.5px;font-weight:500}
+.cs-sticky{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--barh,0px));z-index:5;margin-bottom:14px;background:rgba(0,6,28,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--line)}
+.cs-scroll{display:flex;flex-wrap:wrap;gap:3px 5px;align-items:center;padding:6px 8px}
+.cs-sticky .dl{font-size:11px;font-weight:700;color:var(--mute);margin-right:4px;white-space:nowrap}
+.cs-sticky span:not(.dl){font-size:11px;font-weight:700;line-height:1.6;color:var(--down);background:rgba(255,143,134,.1);padding:0 7px;white-space:nowrap}
+.cs-more{display:none}
+@media (max-width:600px){
+.cs-scroll{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-right:40px}
+.cs-scroll::-webkit-scrollbar{display:none}
+.cs-scroll span{flex:none}
+.cs-more{display:flex;position:absolute;right:0;top:0;bottom:0;width:44px;align-items:center;justify-content:flex-end;padding-right:9px;pointer-events:none;background:linear-gradient(90deg,rgba(0,6,28,0),rgba(0,6,28,.97) 65%)}
+.cs-more b{font-size:17px;font-weight:900;color:#fff;animation:csn 1.3s ease-in-out infinite}
+.cs-sticky.end .cs-more{display:none}
+}
+@keyframes csn{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
 </style>
 <section class="cs-sec">
 <h2 class="at">アイテムのコラプト化（全90個）</h2>
 <p class="cs-intro">所有している高ティアアイテムをコラプトアイテムにします。<br>コラプトアイテムは強力ですが<span class="rd">ランダムなデバフ</span>が存在するため注意が必要です。<br>デバフの内容はマッチ毎に変動します。</p>
-<div class="cs-sticky"><span class="dl">ランダムデバフ</span><span>武器ダメージ↓</span><span>発射速度↓</span><span>スピリットパワー↓</span><span>アビリティクールダウン↓</span><span>アビリティ範囲↓</span><span>アビリティ継続時間↓</span><span>最大HP↓</span><span>スタミナ↓</span><span>スタミナ回復↓</span><span>移動速度↓</span><span>弾薬耐性↓</span><span>スピリット耐性↓</span></div>
+<div class="cs-sticky"><div class="cs-scroll"><span class="dl">ランダムデバフ</span><span>武器ダメージ↓</span><span>発射速度↓</span><span>スピリットパワー↓</span><span>アビリティクールダウン↓</span><span>アビリティ範囲↓</span><span>アビリティ継続時間↓</span><span>最大HP↓</span><span>スタミナ↓</span><span>スタミナ回復↓</span><span>移動速度↓</span><span>弾薬耐性↓</span><span>スピリット耐性↓</span></div><div class="cs-more"><b>›</b></div></div>
 <div class="cs-grid">
 <section class="hcard cs-card"><div class="hh"><div class="it"><img class="ii" src="icons/item/144px-Alchemical_Fire.png" alt="" onerror="this.style.visibility='hidden'"><img class="fr" src="images/26121801.png" alt=""></div><b class="in">Alchemical Fire</b></div><ul class="bl"><li class="r" data-c="b"><span class="lb">スピリットパワー</span><span class="chg num"><span class="from">+10</span> ⇒ <b>+30</b> <span class="tag b">▲ +20</span></span></li><li class="r" data-c="n"><span class="lb">ランダムデバフ</span><span class="chg num"><b>+1</b> <span class="tag n">▼ 追加</span></span></li></ul><div class="cs-lab">アクティブ</div><ul class="bl"><li class="r" data-c="b"><span class="lb">クールダウン</span><span class="chg num"><span class="from">30秒</span> ⇒ <b>19秒</b> <span class="tag b">▲ -11秒</span></span></li><li class="r" data-c="b"><span class="lb">ダメージ / 秒</span><span class="chg num"><span class="from">45+<span class="sp">(*0.2)</span></span> ⇒ <b>85+<span class="sp">(*0.2)</span></b> <span class="tag b">▲ +40</span></span></li><li class="r" data-c="b"><span class="lb">弾薬耐性</span><span class="chg num"><span class="from">-7%+<span class="sp">(*0.44)</span>%</span> ⇒ <b>-12%+<span class="sp">(*0.44)</span>%</b> <span class="tag b">▲ -5%</span></span></li><li class="r" data-c="b"><span class="lb">効果範囲</span><span class="chg num"><span class="from">10m</span> ⇒ <b>15m</b> <span class="tag b">▲ +5m</span></span></li><li class="r" data-c="b"><span class="lb">継続時間</span><span class="chg num"><span class="from">5秒</span> ⇒ <b>8秒</b> <span class="tag b">▲ +3秒</span></span></li></ul><details class="cs-d"><summary>アクティブの説明</summary><p>接触時に爆発する瓶を投げる。生成されたエリア内にいる敵には増加するスピリットダメージを毎秒与え続け弾薬耐性を低下させる。 非ヒーローには効果が50%減少する</p></details></section>
 <section class="hcard cs-card"><div class="hh"><div class="it"><img class="ii" src="icons/item/144px-Ballistic_Enchantment.png" alt="" onerror="this.style.visibility='hidden'"><img class="fr" src="images/26121801.png" alt=""></div><b class="in">Ballistic Enchantment</b></div><ul class="bl"><li class="r" data-c="n"><span class="lb">ランダムデバフ</span><span class="chg num"><b>+1</b> <span class="tag n">▼ 追加</span></span></li></ul><div class="cs-lab">パッシブ</div><ul class="bl"><li class="r" data-c="b"><span class="lb">武器ダメージ/スタック</span><span class="chg num"><span class="from">+20%</span> ⇒ <b>+35%</b> <span class="tag b">▲ +15%</span></span></li><li class="r" data-c="b"><span class="lb">アビリティ範囲</span><span class="chg num"><span class="from">+22%</span> ⇒ <b>+40%</b> <span class="tag b">▲ +18%</span></span></li><li class="r" data-c="b"><span class="lb">継続時間</span><span class="chg num"><span class="from">20秒</span> ⇒ <b>26秒</b> <span class="tag b">▲ +6秒</span></span></li><li class="r" data-c="b"><span class="lb">武器ダメージ(非ヒーロー)</span><span class="chg num"><span class="from">+5%</span> ⇒ <b>+10%</b> <span class="tag b">▲ +5%</span></span></li><li class="r" data-c="b"><span class="lb">スタック上限(非ヒーロー)</span><span class="chg num"><span class="from">8</span> ⇒ <b>12</b> <span class="tag b">▲ +4</span></span></li></ul><details class="cs-d"><summary>パッシブの説明</summary><p>アビリティに射程増加効果を付与する。そのアビリティでダメージを与えると異なるヒーローに命中するたびに武器ダメージが増加する。非ヒーローに対する効果は減少する。</p></details></section>
